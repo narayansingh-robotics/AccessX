@@ -82,7 +82,7 @@ Main sketch: [`ACCESS_X_RFID_PROJECT.ino`](ACCESS_X_RFID_PROJECT.ino)
 2. Install the `MFRC522` and `ESP32Servo` libraries.
 3. Connect the hardware using the pin table above.
 4. Open `ACCESS_X_RFID_PROJECT.ino`.
-5. Replace the value of `authorizedUID` with the UID of your own authorized card.
+5. Copy `config.example.h` to `config.h` and put the UID of your own authorized card in `config.h`. That file is git-ignored, so your real UID is never committed. (To read a card's UID, upload once and scan it while watching Serial Monitor at **115200 baud**.)
 6. Select your ESP32 board and port.
 7. Upload the sketch.
 8. Open Serial Monitor at **115200 baud** to view debugging output.
@@ -90,6 +90,7 @@ Main sketch: [`ACCESS_X_RFID_PROJECT.ino`](ACCESS_X_RFID_PROJECT.ino)
 ## Project Files
 
 - [`ACCESS_X_RFID_PROJECT.ino`](ACCESS_X_RFID_PROJECT.ino) — ESP32 firmware
+- [`config.example.h`](config.example.h) — template for the local, git-ignored authorized-card config
 - [`AccessX_Project_Report.docx`](AccessX_Project_Report.docx) — project report
 - Prototype photos are included in the repository root.
 
@@ -105,7 +106,7 @@ Main sketch: [`ACCESS_X_RFID_PROJECT.ino`](ACCESS_X_RFID_PROJECT.ino)
 
 ## Security Note
 
-AccessX is an educational prototype. A basic RFID UID can be copied, and a hardcoded UID should not be treated as a production-grade credential. A real deployment should add stronger authentication, secure credential storage, access logs, tamper detection, backup power, and a safe manual override.
+AccessX is an educational prototype. A basic RFID UID can be copied and should not be treated as a production-grade credential. The authorized UID is kept in a local, git-ignored `config.h` rather than in the committed sketch; any UID that was committed to a public repository in the past should be treated as exposed and replaced for real use. A real deployment should add stronger authentication, secure credential storage, access logs, tamper detection, backup power, and a safe manual override.
 
 ## Future Improvements
 

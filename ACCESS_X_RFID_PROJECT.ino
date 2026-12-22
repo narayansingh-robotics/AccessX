@@ -2,6 +2,7 @@
 #include <MFRC522.h>
 #include <LiquidCrystal.h>
 #include <ESP32Servo.h>
+#include "config.h"  // local authorized-card config; copy config.example.h to config.h (git-ignored)
 
 const int SS_PIN = 5;
 const int RST_PIN = 4;
@@ -27,7 +28,8 @@ LiquidCrystal lcd(rs, en, d4, d5, d6, d7);
 
 Servo doorServo;
 
-byte authorizedUID[] = {0x32, 0xB1, 0x0E, 0x07};
+// Authorized card UID lives in config.h, which is git-ignored so the
+// credential is never committed. See config.example.h.
 
 void setup() {
   // put your setup code here, to run once;
@@ -86,14 +88,15 @@ void loop() {
   lcd.print("Reading UID...");
   delay(2000);
 
-  bool access = true;
+  // Require an exact length match first: a longer UID that merely shares
+  // the first bytes must not be granted access.
+  bool access = (rfid.uid.size == sizeof(AUTHORIZED_UID));
 
-  for (byte i = 0; i < 4; i++)
+  for (byte i = 0; access && i < rfid.uid.size; i++)
   {
-    if (rfid.uid.uidByte[i] != authorizedUID[i])
+    if (rfid.uid.uidByte[i] != AUTHORIZED_UID[i])
     {
         access = false;
-        break;
     }
   }
 
